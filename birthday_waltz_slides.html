@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d1d">
+<title>Секретне привітання ✨</title>
+<style>
+:root{--gold:#f6d995;--white:#fff8ea;--muted:#c4cde3;--night:#080d1d}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--white);background:radial-gradient(ellipse at 50% 20%,#243b68 0%,#111a33 40%,#070b17 100%);overscroll-behavior:none}
+button{font:inherit}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff3c9;animation:twinkle 2.8s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.18;transform:scale(.7)}to{opacity:1;transform:scale(1.4)}}
+.app{position:relative;z-index:1;height:100%;height:100dvh;width:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom);max-width:720px;margin:auto}
+.progress{height:3px;background:#ffffff20;border-radius:10px;margin:14px 2px 0;overflow:hidden;flex-shrink:0}
+#bar{height:100%;width:25%;background:linear-gradient(90deg,#d8b66e,#fff0bd);border-radius:10px;transition:width .35s}
+.stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center}
+.screen{width:100%;max-height:100%;display:none;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;animation:appear .45s ease both;padding:14px 2px}
+.screen.active{display:flex}
+@keyframes appear{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.moon{width:clamp(76px,20vw,120px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff8dd,#efd69a 42%,#b48a62 80%);box-shadow:0 0 35px #f6d99555,0 0 100px #9cbaff20;margin-bottom:clamp(18px,4vh,32px);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#d4def3;margin:0 0 14px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.12;margin:0;color:var(--white)}
+h1{font-size:clamp(2.25rem,9vw,4.6rem)}
+h2{font-size:clamp(2rem,7.5vw,3.5rem);color:var(--gold)}
+h1 em{font-weight:400;color:var(--gold)}
+p{font-size:clamp(.95rem,3.7vw,1.1rem);line-height:1.7;color:var(--muted);max-width:510px;margin:17px auto 0}
+.ornament{color:var(--gold);letter-spacing:.45em;margin:20px 0;font-size:1.1rem}
+.btn{border:1px solid #f6d99599;border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#f9e6b7,#dfb96e);color:#1a2340;font-weight:750;cursor:pointer;box-shadow:0 8px 30px #0003;min-height:48px}
+.btn.secondary{background:#ffffff0b;color:var(--white);border-color:#ffffff40;box-shadow:none}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:clamp(20px,4vh,30px);width:100%}
+.actions .btn{max-width:100%}
+.letter{border:1px solid #ffffff22;background:#ffffff0b;border-radius:24px;padding:clamp(18px,5vw,30px);width:100%;max-width:560px;max-height:100%;overflow:auto;scrollbar-width:thin}
+.letter p{margin-top:12px}
+.big-icon{font-size:clamp(3.5rem,15vw,6rem);filter:drop-shadow(0 0 24px #f6d99544);margin-bottom:12px}
+.bubbles{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.bubble{border:1px solid #ffffff1c;background:#ffffff0b;border-radius:16px;padding:12px 10px;flex:1;min-width:80px;color:#e7eafa;font-size:.82rem}
+.bubble span{display:block;font-size:1.5rem;margin-bottom:6px}
+.small{font-size:.78rem;color:#aebbd6;margin:0 0 8px}
+#sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+#sparkles span{position:absolute;top:-30px;animation:fall 3s ease-in forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg);opacity:0}}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 max(14px,env(safe-area-inset-bottom));flex-shrink:0}
+.nav button{min-width:104px}
+.nav-note{font-size:.76rem;color:#aebbd6;text-align:center}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-height:650px){.moon{width:64px;margin-bottom:12px}.screen{padding:4px 0}p{margin-top:10px;line-height:1.5}.actions{margin-top:14px}.ornament{margin:10px 0}.nav{padding-top:5px}.letter{padding:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div><div id="sparkles" aria-hidden="true"></div>
+<div class="app">
+  <div class="progress" aria-label="Прогрес привітання"><div id="bar"></div></div>
+  <main class="stage" aria-live="polite">
+    <section class="screen active" data-screen="0">
+      <div class="moon"></div><p class="eyebrow">маленький сюрприз для тебе</p>
+      <h1>Є дещо <em>особливе…</em></h1>
+      <p>Кілька теплих слів, трохи магії та маленьке привітання саме для твого дня ✨</p>
+      <div class="actions"><button class="btn next">Відкрити сюрприз →</button></div>
+    </section>
+    <section class="screen" data-screen="1">
+      <div class="big-icon">🎁</div><p class="eyebrow">секретний рівень 01</p>
+      <h2>Сьогодні твій день!</h2>
+      <p>Тож нехай на хвилинку все зупиниться — сьогодні головна героїня саме ти. І це чудовий привід усміхнутися 💛</p>
+      <div class="ornament">✦ ✧ ✦</div>
+      <div class="actions"><button class="btn next">Що далі? →</button></div>
+    </section>
+    <section class="screen" data-screen="2">
+      <div class="big-icon">💫</div><p class="eyebrow">маленьке побажання</p>
+      <h2>Більше моментів, що гріють</h2>
+      <p>Бажаю тобі людей, поруч із якими легко й весело, сміливих мрій, приємних несподіванок і безлічі причин пишатися собою.</p>
+      <div class="bubbles"><div class="bubble"><span>🌟</span>Радості</div><div class="bubble"><span>🌷</span>Тепла</div><div class="bubble"><span>🦋</span>Натхнення</div></div>
+      <div class="actions"><button class="btn next">І ще одне… →</button></div>
+    </section>
+    <section class="screen" data-screen="3">
+      <div class="letter">
+        <div class="big-icon">🎂</div><p class="eyebrow">фінальне привітання</p>
+        <h2>З днем народження!</h2>
+        <p>Нехай цей рік принесе багато щасливих подій, класних знайомств і спогадів, до яких захочеться повертатися.</p>
+        <p>Дякую за наші репетиції вальсу — з тобою вони стали окремою маленькою пригодою 😊 Нехай попереду буде ще багато приводів усміхатися й радіти кожному дню!</p>
+        <p>Залишайся собою, вір у свої сили й нехай усе хороше знаходить до тебе дорогу.</p>
+        <div class="ornament">✧ ✦ ✧</div>
+        <p style="color:var(--gold);font-family:Georgia,serif;font-style:italic">З найкращими побажаннями 💛</p>
+        <div class="actions"><button class="btn" id="magic">Трохи святкової магії ✨</button></div>
+      </div>
+    </section>
+    <section class="screen" data-screen="4">
+      <div class="big-icon">✨</div><p class="eyebrow">місія виконана</p>
+      <h2>Нехай бажання збуваються!</h2>
+      <p>Це маленький сайт, але побажання в ньому — щирі. Гарного тобі дня народження! 💛</p>
+      <div class="actions"><button class="btn" id="again">Переглянути ще раз ↻</button></div>
+    </section>
+  </main>
+  <footer class="nav"><button class="btn secondary" id="back" disabled>← Назад</button><div class="nav-note" id="stepLabel">Крок 1 із 5</div><button class="btn secondary" id="skip">Далі →</button></footer>
+</div>
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';s.style.animationDuration=(2+Math.random()*4)+'s';s.style.opacity=.25+Math.random()*.7;sky.appendChild(s)}
+const screens=[...document.querySelectorAll('.screen')];let current=0;
+const back=document.getElementById('back'),skip=document.getElementById('skip'),bar=document.getElementById('bar'),label=document.getElementById('stepLabel');
+function show(n){current=Math.max(0,Math.min(screens.length-1,n));screens.forEach((s,i)=>{s.classList.toggle('active',i===current)});back.disabled=current===0;skip.style.visibility=current===screens.length-1?'hidden':'visible';label.textContent=`Крок ${current+1} із ${screens.length}`;bar.style.width=((current+1)/screens.length*100)+'%'}
+document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>show(current+1)));
+back.addEventListener('click',()=>show(current-1));skip.addEventListener('click',()=>show(current+1));
+document.getElementById('again').addEventListener('click',()=>show(0));
+function confetti(){const layer=document.getElementById('sparkles'),chars=['✦','✧','♥','✿','✨','★'];for(let i=0;i<65;i++){const e=document.createElement('span');e.textContent=chars[Math.floor(Math.random()*chars.length)];e.style.left=Math.random()*100+'%';e.style.color=['#f6d995','#f5cbd5','#c9d9ff','#fff8ea'][Math.floor(Math.random()*4)];e.style.fontSize=(14+Math.random()*20)+'px';e.style.animationDuration=(2+Math.random()*2)+'s';layer.appendChild(e);setTimeout(()=>e.remove(),4300)}}
+document.getElementById('magic').addEventListener('click',()=>{confetti();show(4)});
+let touchX=0;document.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX},{passive:true});document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>75){if(dx<0)show(current+1);else show(current-1)}},{passive:true});
+</script>
+</body>
+</html>
